@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+
+%-----------ENCODING / FONT (ATS-safe text extraction)-----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}                 % Latin Modern: same look as before, better text extraction
+\input{glyphtounicode}               % maps glyphs back to real Unicode in the PDF
+\pdfgentounicode=1                   % (pdfLaTeX only: Overleaf default compiler)
+
+%-----------PACKAGES-----------
+\usepackage[a4paper, left=0.5in, right=0.5in, top=0.5in, bottom=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[english]{babel}
+\usepackage{xcolor}
+\usepackage[hidelinks, pdftitle={Priyank Adhav - Resume}, pdfauthor={Priyank Adhav}]{hyperref}
+
+\pagestyle{empty}                    % no header/footer content at all
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+%-----------SECTION FORMATTING-----------
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-----------CUSTOM COMMANDS-----------
+\newcommand{\resumeItem}[1]{\item{#1 \vspace{-2pt}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{#3} & \textit{#4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{\linewidth}{@{}p{0.84\linewidth}@{\extracolsep{\fill}}r@{}}
+    #1 & #2 \\
+  \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.25in, label=\textbullet]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+%-----------HEADER-----------
+\begin{center}
+  {\Huge \scshape Priyank Adhav} \\ \vspace{6pt}
+  \begin{tabular}{c@{\quad}c@{\quad}c@{\quad}c@{\quad}c}
+     +91 78220 70526 & $|$ & \href{mailto:priyankadhav03@gmail.com}{priyankadhav03@gmail.com} & $|$ & Pune, India \\
+    \href{https://www.linkedin.com/in/priyank-adhav}{linkedin.com/in/priyank-adhav} & $|$ &
+    \href{https://github.com/Priyank-Adhav}{github.com/Priyank-Adhav} & $|$ &
+    \href{https://priyank-adhav.me}{priyank-adhav.me} \\
+  \end{tabular}
+\end{center}
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Vishwakarma Institute of Information Technology (VIIT), Pune}{2023 -- Expected May 2027}
+    {B.Tech. in Computer Science and Engineering (IoT, Cybersecurity and Blockchain)}{CGPA: 8.36}
+      \item \textbf{Relevant Coursework:} Data Structures \& Algorithms, Operating Systems, Computer Networks, Artificial Intelligence, Cloud Computing.
+\resumeSubHeadingListEnd
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Elliot Systems}{Jan. 2026 -- May 2026}
+    {Project Collaborator $|$ \href{https://github.com/Priyank-Adhav/Enterprise-Local-RAG-Pipeline}{\underline{GitHub}}}{Pune, India}
+    \resumeItemListStart
+      \resumeItem{Led a \textbf{4-person team} to build a locally hosted retrieval-augmented generation (\textbf{RAG}) assistant that searches private documents without sending data to external AI services.}
+      \resumeItem{Improved top-3 search accuracy from \textbf{46\% to 70\%} on the BEIR SciFact dataset by adding a \textbf{cross-encoder reranker}, with latency under 0.1 s on CPU.}
+      \resumeItem{Engineered an asynchronous document import pipeline using \textbf{Celery} and \textbf{Redis}, reducing user wait time by \textbf{88\%}.}
+    \resumeItemListEnd
+  \resumeSubheading
+    {BlockseBlock}{Aug. 2025 -- Sep. 2025}
+    {AI and Decentralized Systems Intern}{Remote}
+    \resumeItemListStart
+      \resumeItem{Developed and tested AI modules that automated \textbf{data validation} in decentralized-application (dApp) workflows, and debugged performance issues in existing AI projects.}
+      \resumeItem{Contributed to \textbf{smart contract} development for decentralized applications, reviewing contract logic with a focus on security and reducing transaction costs.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{Course Recommendation System} $|$ \emph{Python, FastAPI, Sentence Transformers, FAISS, SQLite}}
+    {\href{https://github.com/Priyank-Adhav/course-recommendation-system}{\underline{GitHub}}}
+    \resumeItemListStart
+      \resumeItem{Built a course recommendation tool that brings \textbf{23,697 courses} from Coursera, edX and NPTEL into one searchable catalog, using web scrapers and a pipeline that merges them into a single SQLite database.}
+      \resumeItem{Developed a recommendation engine using \textbf{Sentence Transformers} and \textbf{FAISS} similarity search to match learners with relevant courses by meaning rather than keyword overlap, served through \textbf{FastAPI}.}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{NFT Event Ticketing System} $|$ \emph{Solidity, Polygon, The Graph, React, TypeScript}}
+    {\href{https://github.com/Priyank-Adhav/Decentralized-Event-Ticketing}{\underline{GitHub}}}
+    \resumeItemListStart
+      \resumeItem{Designed a full-stack event ticketing app on the Polygon Amoy testnet, using \textbf{Solidity} smart contracts to issue tickets as NFTs with verifiable ownership.}
+      \resumeItem{Implemented \textbf{signed-voucher} ticket redemption, staff-only QR check-in, refunds and resale limits in the smart contract.}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{FRA Atlas -- Forest Rights Mapping Platform} $|$ \emph{Python, PostGIS, OCR, Docker}}
+    {\href{https://github.com/Priyank-Adhav/sih-fra-platform}{\underline{GitHub}}}
+    \resumeItemListStart
+      \resumeItem{Created a forest-rights mapping and decision-support platform using \textbf{PostGIS} and \textbf{React} that shows village-level forest boundaries on an interactive map and matches villages to relevant government schemes.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item{
+    \textbf{Programming Languages}{: Python, C++, Java, TypeScript, JavaScript, Solidity, SQL} \\
+    \textbf{Frameworks}{: FastAPI, Next.js, React, Node.js, Express.js, PyTorch, Sentence Transformers, LangChain} \\
+    \textbf{Cloud \& Databases}{: AWS (Lambda, API Gateway, EC2, S3, IAM, RDS), PostgreSQL, MongoDB, Redis, FAISS} \\
+    \textbf{Tools \& Practices}{: Git, Docker, Linux, CI/CD, Unit \& Integration Testing}
+  }
+\end{itemize}
+\section{Achievements}
+\resumeSubHeadingListStart
+    \resumeSubheading
+    {LeetCode -- Competitive Programming}{\href{https://leetcode.com/u/__Priyank__/}{\underline{LeetCode Profile}}}
+    {Contest rating 1,777 (top 10\% globally)}{}
+    \resumeItemListStart
+      \resumeItem{Solved \textbf{340+} Data Structures and Algorithms (DSA) problems on LeetCode.}
+    \resumeItemListEnd
+  \resumeSubheading
+    {Ignisia '26 -- National-Level Hackathon}{2026}
+    {Finalist}{}
+    \resumeItemListStart
+      \resumeItem{Prototyped a contactless cardiac stress monitor that estimates heart rate and heart rate variability (HRV) from facial video, using remote photoplethysmography (rPPG), \textbf{MediaPipe} and \textbf{FastAPI}}
+    \resumeItemListEnd
+  \resumeSubheading
+    {VishwaCTF Mini -- Capture-the-Flag (CTF) Cybersecurity Competition}{2025}
+    {Winner -- 1st Place among 100+ teams}{}
+    \resumeItemListStart
+      \resumeItem{Solved web exploitation, cryptography and reverse engineering challenges in a \textbf{24-hour} team event, finding security flaws in web applications, decoding encrypted data and analyzing programs to recover hidden flags.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+\end{document}
